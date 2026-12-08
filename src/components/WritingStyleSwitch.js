@@ -2,7 +2,7 @@ import React, {useEffect, useId, useState} from 'react';
 import {styleGuides, useWritingStyle} from './WritingStyle';
 import styles from './WritingStyleSwitch.module.css';
 
-function WritingStyleHelp() {
+export function WritingStyleHelp({onOpen}) {
   const id = useId();
   const [open, setOpen] = useState(false);
 
@@ -20,7 +20,10 @@ function WritingStyleHelp() {
   return (
     <div
       onPointerEnter={(event) => {
-        if (event.pointerType === 'mouse') setOpen(true);
+        if (event.pointerType === 'mouse') {
+          onOpen?.();
+          setOpen(true);
+        }
       }}
       onPointerLeave={(event) => {
         if (event.pointerType === 'mouse' && !event.currentTarget.querySelector(':focus-visible')) {
@@ -38,10 +41,14 @@ function WritingStyleHelp() {
         aria-controls={id}
         aria-describedby={id}
         onFocus={(event) => {
-          if (event.currentTarget.matches(':focus-visible')) setOpen(true);
+          if (event.currentTarget.matches(':focus-visible')) {
+            onOpen?.();
+            setOpen(true);
+          }
         }}
         onClick={(event) => {
           const mouseClick = event.nativeEvent.pointerType === 'mouse';
+          if (mouseClick || !open) onOpen?.();
           setOpen((wasOpen) => mouseClick || !wasOpen);
         }}>
         <span aria-hidden="true">?</span>
