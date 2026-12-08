@@ -1,5 +1,5 @@
 import React from 'react';
-import WritingStyleSwitch from './WritingStyleSwitch';
+import WritingStyleMenu from './WritingStyleMenu';
 import styles from './WritingStyleSwitch.module.css';
 
 export default function WritingStyleNavbarItem({mobile}) {
@@ -8,7 +8,7 @@ export default function WritingStyleNavbarItem({mobile}) {
 
   return (
     <div className={styles.desktopItem}>
-      <WritingStyleSwitch />
+      <WritingStyleMenu />
     </div>
   );
 }
