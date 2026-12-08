@@ -2,7 +2,7 @@ import {existsSync, readFileSync, readdirSync} from 'node:fs';
 import {load} from 'js-yaml';
 import {lint} from 'markdownlint/sync';
 
-const portfolioKinds = ['overview', 'runbook', 'procedure', 'case-study'];
+const portfolioKinds = ['overview', 'runbook', 'procedure', 'case-study', 'release-notes'];
 const portfolioEnvironments = ['simulation', 'portfolio'];
 
 function markdownFiles(directory) {
@@ -53,7 +53,7 @@ function validateFrontMatter(path, fields) {
   if (!isMapping(fields)) return ['Expected front matter to be a mapping of field names to values.'];
 
   const errors = [];
-  const requiresPortfolio = ['docs/infrastructure-operations/', 'docs/case-studies/']
+  const requiresPortfolio = ['docs/infrastructure-operations/', 'docs/case-studies/', 'docs/release-notes/']
     .some((directory) => path.startsWith(directory));
   const requiredStrings = requiresPortfolio ? ['title', 'description'] : ['title'];
 

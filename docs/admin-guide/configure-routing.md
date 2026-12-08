@@ -28,6 +28,7 @@ Configure and validate the policy in the test environment before applying it to 
 3. In **Routing policy**, select **Longest idle**.
 4. In **Offer timeout**, enter the approved value in seconds.
 5. Select **Save**. The console displays a confirmation message.
+6. Reopen the queue. Confirm that **Routing policy** is **Longest idle** and **Offer timeout** matches the value you saved. If either value differs, stop and investigate before testing interaction delivery.
 
 ## Validate routing
 

@@ -38,6 +38,13 @@ const integrationAndOperationsSamples = [
   },
 ];
 
+const releaseNotesSample = {
+  title: 'Release notes',
+  audience: 'Administrators and platform operators',
+  task: 'Review release changes, required actions, and known issues',
+  to: '/docs/release-notes/nexus-connect-2-4',
+};
+
 const librarySamples = [
   {
     title: 'Infrastructure Operations',
@@ -69,6 +76,7 @@ const librarySamples = [
     task: 'Validate upgrades and troubleshoot common issues',
     to: '/docs/operations/overview',
   },
+  releaseNotesSample,
 ];
 
 export const homepageSamples = [
@@ -98,6 +106,7 @@ export const homepageSamples = [
     to: '/docs/admin-guide/configure-routing',
   },
   ...integrationAndOperationsSamples,
+  releaseNotesSample,
 ];
 
 export default function SampleCards({samples = librarySamples}) {
