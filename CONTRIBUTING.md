@@ -10,7 +10,7 @@
 
 ## Add topic metadata
 
-Begin each published Markdown page with YAML front matter that contains a title. Add a description and a `portfolio` block to each Infrastructure Operations topic and case study.
+Begin each published Markdown page with YAML front matter that contains a title. Add a description and a `portfolio` block to each Infrastructure Operations topic, case study, and release-notes sample.
 
 ```yaml
 ---
@@ -29,8 +29,9 @@ Choose the `kind` that matches the topic.
 - `runbook` documents what to do during an operational event.
 - `procedure` explains how to complete and verify a task.
 - `case-study` explains a documentation decision or workflow.
+- `release-notes` describes changes, required actions, resolved issues, and known limitations for a specific fictional release.
 
-Use `simulation` for fictional infrastructure samples and `portfolio` for case studies about this repository. Keep the audience specific to the intended reader. Use a number for `sidebar_position` when you need it.
+Use `simulation` for fictional infrastructure and release-notes samples and `portfolio` for case studies about this repository. Keep the audience specific to the intended reader. Use a number for `sidebar_position` when you need it.
 
 ## Review checklist
 
