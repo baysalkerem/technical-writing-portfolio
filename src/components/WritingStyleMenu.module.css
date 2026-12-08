@@ -99,3 +99,10 @@
   font-size: 0.875rem;
   line-height: 1.45;
 }
+
+.note {
+  margin: 0 0.75rem 0.5rem;
+  color: var(--portfolio-text-secondary);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}

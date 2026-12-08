@@ -1,8 +1,6 @@
 import React, {useEffect, useId, useRef, useState} from 'react';
 import {styleGuides, useWritingStyle} from './WritingStyle';
-import {WritingStyleHelp} from './WritingStyleSwitch';
 import styles from './WritingStyleMenu.module.css';
-import helpStyles from './WritingStyleSwitch.module.css';
 
 const choices = Object.entries(styleGuides);
 
@@ -16,6 +14,7 @@ export default function WritingStyleMenu() {
   const id = useId();
   const menuId = `${id}-menu`;
   const helpId = `${id}-help`;
+  const noteId = `${id}-note`;
 
   useEffect(() => {
     if (open) itemRefs.current[focusedIndex]?.focus();
@@ -61,7 +60,7 @@ export default function WritingStyleMenu() {
 
   return (
     <div
-      className={`${styles.root} ${helpStyles.switch}`}
+      className={styles.root}
       ref={rootRef}
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
@@ -97,9 +96,8 @@ export default function WritingStyleMenu() {
           <path d="m3 4.5 3 3 3-3" stroke="currentColor" strokeWidth="1.5" />
         </svg>
       </button>
-      <WritingStyleHelp onOpen={() => setOpen(false)} />
       <div className={styles.popover} hidden={!open}>
-        <div id={menuId} role="menu" aria-label="Writing style" aria-describedby={helpId} onKeyDown={moveFocus}>
+        <div id={menuId} role="menu" aria-label="Writing style" aria-describedby={`${helpId} ${noteId}`} onKeyDown={moveFocus}>
           {choices.map(([value, guide], index) => (
             <button
               key={value}
@@ -123,6 +121,9 @@ export default function WritingStyleMenu() {
         </div>
         <p id={helpId} className={styles.help}>
           Choose the writing style for all pages. Technical details stay the same.
+        </p>
+        <p id={noteId} className={styles.note}>
+          Some passages use the same wording in both styles.
         </p>
       </div>
     </div>
