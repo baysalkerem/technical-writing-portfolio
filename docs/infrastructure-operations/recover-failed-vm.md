@@ -7,11 +7,8 @@ portfolio:
   environment: simulation
 ---
 import InfrastructureNotice from '@site/src/components/InfrastructureNotice';
-import WritingStyleSwitch from '@site/src/components/WritingStyleSwitch';
 
 # Recover a failed virtual machine after an unsuccessful upgrade
-
-<WritingStyleSwitch />
 
 <InfrastructureNotice />
 

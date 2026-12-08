@@ -4,7 +4,45 @@
   align-items: center;
   gap: 0.25rem;
   width: fit-content;
-  margin-block: 0 1rem;
+  margin: 0;
+}
+
+.label {
+  color: var(--portfolio-text-secondary);
+  font-size: 0.875rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.desktopItem {
+  display: flex;
+  align-items: center;
+  margin-inline-end: 0.5rem;
+}
+
+.mobileItem {
+  flex: none;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--portfolio-border);
+}
+
+@media (max-width: 996px) {
+  .desktopItem {
+    display: none;
+  }
+
+  .mobileItem .switch {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .mobileItem .label {
+    flex-basis: 100%;
+  }
+
+  .mobileItem .switch .helpText {
+    width: 100%;
+  }
 }
 
 .options {

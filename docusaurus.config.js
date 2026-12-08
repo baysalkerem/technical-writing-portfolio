@@ -94,6 +94,7 @@ const config = {
     navbar: {
       title: 'Nexus Connect',
       items: [
+        {type: 'custom-writingStyle', position: 'right'},
         {type: 'docSidebar', sidebarId: 'docs', label: 'Writing samples', position: 'left'},
         {to: '/about', label: 'About', position: 'left'},
         {

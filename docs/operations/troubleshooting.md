@@ -3,11 +3,8 @@ title: Troubleshoot common issues
 pagination_next: null
 ---
 import {StyleText} from '@site/src/components/WritingStyle';
-import WritingStyleSwitch from '@site/src/components/WritingStyleSwitch';
 
 # Troubleshoot common issues
-
-<WritingStyleSwitch />
 
 Start with the checks you can perform. Escalate issues that require another team’s access.
 

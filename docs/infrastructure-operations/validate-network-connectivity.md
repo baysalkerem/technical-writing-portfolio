@@ -8,11 +8,8 @@ portfolio:
 ---
 
 import InfrastructureNotice from '@site/src/components/InfrastructureNotice';
-import WritingStyleSwitch from '@site/src/components/WritingStyleSwitch';
 
 # Validate network connectivity after a deployment change
-
-<WritingStyleSwitch />
 
 <InfrastructureNotice />
 

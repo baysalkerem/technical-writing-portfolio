@@ -3,11 +3,8 @@ title: Create an agent account
 sidebar_position: 2
 ---
 import {StyleText} from '@site/src/components/WritingStyle';
-import WritingStyleSwitch from '@site/src/components/WritingStyleSwitch';
 
 # Create an agent account
-
-<WritingStyleSwitch />
 
 Create an account and assign the agent to a queue. The agent activates the account from an email invitation.
 

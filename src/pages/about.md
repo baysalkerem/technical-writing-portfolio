@@ -3,12 +3,9 @@ title: About
 ---
 import Link from '@docusaurus/Link';
 import portrait from '@site/static/img/kerem-baysal.jpg';
-import WritingStyleSwitch from '@site/src/components/WritingStyleSwitch';
 import styles from './about.module.css';
 
 # About me
-
-<WritingStyleSwitch />
 
 <div className={styles.intro}>
   <p>Hi, I’m Kerem Baysal. I write documentation for people who use, configure, and maintain enterprise software. My work spans telecommunications, cloud and hybrid deployments, integrations, and software lifecycle operations. In this portfolio, I also explore infrastructure tasks such as VM recovery and network validation.</p>

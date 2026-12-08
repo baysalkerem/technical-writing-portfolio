@@ -4,11 +4,8 @@ sidebar_position: 3
 pagination_next: null
 ---
 import {StyleText} from '@site/src/components/WritingStyle';
-import WritingStyleSwitch from '@site/src/components/WritingStyleSwitch';
 
 # Handle a chat interaction
-
-<WritingStyleSwitch />
 
 Accept an incoming chat, reply to the customer, and record the outcome. This procedure uses Nexus Connect Workspace in a desktop browser with a mouse.
 
