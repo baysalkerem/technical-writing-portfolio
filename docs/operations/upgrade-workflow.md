@@ -2,11 +2,8 @@
 title: Upgrade a deployment
 ---
 import {StyleText} from '@site/src/components/WritingStyle';
-import WritingStyleSwitch from '@site/src/components/WritingStyleSwitch';
 
 # Upgrade a deployment
-
-<WritingStyleSwitch />
 
 :::note Upgrade and recovery runbook
 Follow the approved runbook for your version to upgrade or recover the deployment.

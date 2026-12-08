@@ -90,6 +90,25 @@
 }
 
 @media (max-width: 996px) {
+  .navbar-sidebar {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .navbar-sidebar__brand {
+    flex: none;
+  }
+
+  .navbar-sidebar__items {
+    flex: 1;
+    min-height: 0;
+    height: auto;
+  }
+
+  .navbar-sidebar__item {
+    overflow-y: auto;
+  }
+
   .navbar__inner .navbar__brand {
     margin-inline-end: 0.25rem;
   }

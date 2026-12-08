@@ -59,6 +59,7 @@ export default function WritingStyleSwitch() {
 
   return (
     <div className={styles.switch}>
+      <span className={styles.label} aria-hidden="true">Writing style</span>
       <fieldset className={styles.options}>
         <legend className={styles.srOnly}>Writing style</legend>
         {Object.entries(styleGuides).map(([value, {label}]) => (

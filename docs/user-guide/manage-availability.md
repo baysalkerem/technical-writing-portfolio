@@ -2,11 +2,8 @@
 title: Set your availability
 sidebar_position: 2
 ---
-import WritingStyleSwitch from '@site/src/components/WritingStyleSwitch';
 
 # Set your availability
-
-<WritingStyleSwitch />
 
 Set your availability to control when you can receive new customer interactions.
 

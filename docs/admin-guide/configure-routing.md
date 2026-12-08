@@ -4,11 +4,8 @@ sidebar_position: 3
 pagination_next: null
 ---
 import {StyleText} from '@site/src/components/WritingStyle';
-import WritingStyleSwitch from '@site/src/components/WritingStyleSwitch';
 
 # Configure longest-idle routing
-
-<WritingStyleSwitch />
 
 With the **Longest idle** policy, the eligible agent with the longest idle time receives the first offer. Idle time starts when the agent sets their status to **Available** or returns to **Available** after wrap-up.
 

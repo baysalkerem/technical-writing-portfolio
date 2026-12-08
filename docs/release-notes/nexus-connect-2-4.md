@@ -8,12 +8,9 @@ portfolio:
   audience: System administrators and platform operators
   environment: simulation
 ---
-import WritingStyleSwitch from '@site/src/components/WritingStyleSwitch';
 import {StyleGuideLink} from '@site/src/components/WritingStyle';
 
 # Nexus Connect 2.4 release notes
-
-<WritingStyleSwitch />
 
 :::info Portfolio demonstration
 Nexus Connect is fictional. The versions, release date, changes, and issue ID on this page are invented for this writing sample. They describe a release scenario, not tested product behavior.

@@ -6,11 +6,8 @@ portfolio:
   audience: Documentation teams
   environment: portfolio
 ---
-import WritingStyleSwitch from '@site/src/components/WritingStyleSwitch';
 
 # Verify AI-assisted infrastructure documentation
-
-<WritingStyleSwitch />
 
 This case study follows an AI-assisted update to two fictional infrastructure samples. The work covered [recovering a failed virtual machine](../infrastructure-operations/recover-failed-vm.md) and [validating network connectivity after a deployment change](../infrastructure-operations/validate-network-connectivity.md).
 

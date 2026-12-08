@@ -2,7 +2,6 @@ import React from 'react';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import SampleCards, {homepageSamples} from '../components/SampleCards';
-import WritingStyleSwitch from '../components/WritingStyleSwitch';
 import styles from './index.module.css';
 
 export default function Home() {
@@ -14,7 +13,6 @@ export default function Home() {
         <div className={styles.hero}>
           <header className={styles.intro}>
             <h1>Technical writing for enterprise software</h1>
-            <WritingStyleSwitch />
             <p>
               Explore infrastructure runbooks, network validation, and user and
               administrator guides for Nexus Connect, a fictional platform.

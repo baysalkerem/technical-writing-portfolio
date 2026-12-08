@@ -3,11 +3,8 @@ title: Connect a CRM integration
 pagination_next: null
 ---
 import {StyleText} from '@site/src/components/WritingStyle';
-import WritingStyleSwitch from '@site/src/components/WritingStyleSwitch';
 
 # Connect a CRM integration
-
-<WritingStyleSwitch />
 
 Connect a customer relationship management (CRM) service so agents can view the matching customer record during an interaction.
 
