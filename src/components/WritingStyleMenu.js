@@ -1,6 +1,8 @@
 import React, {useEffect, useId, useRef, useState} from 'react';
 import {styleGuides, useWritingStyle} from './WritingStyle';
+import {WritingStyleHelp} from './WritingStyleSwitch';
 import styles from './WritingStyleMenu.module.css';
+import helpStyles from './WritingStyleSwitch.module.css';
 
 const choices = Object.entries(styleGuides);
 
@@ -59,7 +61,7 @@ export default function WritingStyleMenu() {
 
   return (
     <div
-      className={styles.root}
+      className={`${styles.root} ${helpStyles.switch}`}
       ref={rootRef}
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
@@ -95,6 +97,7 @@ export default function WritingStyleMenu() {
           <path d="m3 4.5 3 3 3-3" stroke="currentColor" strokeWidth="1.5" />
         </svg>
       </button>
+      <WritingStyleHelp onOpen={() => setOpen(false)} />
       <div className={styles.popover} hidden={!open}>
         <div id={menuId} role="menu" aria-label="Writing style" aria-describedby={helpId} onKeyDown={moveFocus}>
           {choices.map(([value, guide], index) => (
