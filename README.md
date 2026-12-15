@@ -1,15 +1,15 @@
 # Technical writing portfolio
 
-This Docusaurus portfolio contains user, administrator, integration, and operations documentation for Nexus Connect, a fictional platform. The Infrastructure Operations section uses a fictional lab for recovery and network validation samples.
+This Docusaurus portfolio contains user, administrator, integration, and operations documentation for Axis Connect, a fictional platform. The Infrastructure Operations section uses a fictional lab for recovery and network validation samples.
 
 ## Editorial standard
 
 The portfolio opens in Microsoft style. Use the [Microsoft Writing Style Guide](https://learn.microsoft.com/en-us/style-guide/welcome/) for default wording and the [Google developer documentation style guide](https://developers.google.com/style) for Google variants.
 
-- Use sentence-style capitalization for titles, headings, and navigation. Match the capitalization of Nexus Connect UI labels.
+- Use sentence-style capitalization for titles, headings, and navigation. Match the capitalization of Axis Connect UI labels.
 - Address readers as **you**. Start instructions with action verbs and use numbered lists for sequences. Put the location before the action when readers need it to find a control.
 - Bold UI labels. Keep the separators in navigation paths outside the bold text. Use code formatting for literal values and commands.
-- Use **Nexus Connect Workspace** on first mention and **workspace** in prose after that. Use **Workspace** in diagrams and **offer** for an interaction offered to an agent.
+- Use **Axis Connect Workspace** on first mention and **workspace** in prose after that. Use **Workspace** in diagrams and **offer** for an interaction offered to an agent.
 - Give diagrams accessible titles and descriptions. Keep the steps, pass criteria, and recovery actions in the surrounding text.
 
 See the [contribution guidelines](CONTRIBUTING.md) for topic metadata and the review checklist. The [documentation decision log](reports/documentation-decisions.md) records problems found during development and how they were resolved.

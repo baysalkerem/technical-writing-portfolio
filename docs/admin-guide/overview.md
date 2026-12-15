@@ -5,7 +5,7 @@ pagination_prev: null
 ---
 import PortfolioNotice from '@site/src/components/PortfolioNotice';
 
-# Administer Nexus Connect
+# Administer Axis Connect
 
 <PortfolioNotice />
 

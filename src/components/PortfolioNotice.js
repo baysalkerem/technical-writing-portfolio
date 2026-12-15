@@ -6,7 +6,7 @@ export default function PortfolioNotice() {
   return (
     <Admonition type="info" title="Portfolio demonstration">
       <p>
-        Nexus Connect is fictional. The interface labels, URLs, configuration
+        Axis Connect is fictional. The interface labels, URLs, configuration
         fields, and commands in these guides are illustrative and must not be
         used with production systems.
       </p>

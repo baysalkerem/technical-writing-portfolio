@@ -52,7 +52,7 @@ const diagramStyles = `
 const config = {
   title: 'Kerem Baysal | Technical writing',
   tagline: 'User and administrator documentation samples',
-  favicon: 'img/nexus-connect.svg',
+  favicon: 'img/axis-connect.svg',
   url: 'https://baysalkerem.github.io',
   baseUrl: '/technical-writing-portfolio/',
   organizationName: 'baysalkerem',
@@ -92,7 +92,7 @@ const config = {
       },
     },
     navbar: {
-      title: 'Nexus Connect',
+      title: 'Axis Connect',
       items: [
         {type: 'custom-writingStyle', position: 'right'},
         {type: 'docSidebar', sidebarId: 'docs', label: 'Writing samples', position: 'left'},

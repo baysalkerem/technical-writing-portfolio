@@ -12,7 +12,7 @@ import InfrastructureNotice from '@site/src/components/InfrastructureNotice';
 
 <InfrastructureNotice />
 
-Use these procedures to rehearse recovery and network validation in the fictional Nexus Connect infrastructure lab. Each procedure defines its own topology, access requirements, and criteria for escalating a failure.
+Use these procedures to rehearse recovery and network validation in the fictional Axis Connect infrastructure lab. Each procedure defines its own topology, access requirements, and criteria for escalating a failure.
 
 ## Choose a procedure
 

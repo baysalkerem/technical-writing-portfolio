@@ -4,11 +4,11 @@ sidebar_position: 1
 ---
 import PortfolioNotice from '@site/src/components/PortfolioNotice';
 
-# Nexus Connect overview
+# Axis Connect overview
 
 <PortfolioNotice />
 
-Use Nexus Connect Workspace to manage your availability and respond to customers.
+Use Axis Connect Workspace to manage your availability and respond to customers.
 
 ## Common tasks
 

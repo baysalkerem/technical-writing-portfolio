@@ -31,13 +31,13 @@ All names, paths, times, and command outputs in this runbook are illustrative.
 
 | Dependency | Lab example |
 | --- | --- |
-| Hypervisor | `nxc-kvm-01`, using the local `qemu:///system` libvirt connection |
-| Host network containment | The network owner checks the effective lab switch-port and host network policies for `nxc-kvm-01` and records the result in the change record. All guest-facing bridges and ports, including ports available for passthrough, have no path to the lab service network or to production. The host's separate management connection doesn't forward guest traffic. Maintain this boundary until a separate cutover is approved. |
-| Failed VM and candidate | `nxc-api-01` and `nxc-api-recovery-01`, respectively |
-| Backup | `/srv/nxc-lab/backups/chg-1042/nxc-api-01.qcow2` and its adjacent `.sha256` manifest |
-| Candidate storage | `/var/lib/libvirt/images/nxc-api-recovery-01.qcow2`, reserved for this attempt |
-| Candidate domain definition | Reviewed `/srv/nxc-lab/recovery/nxc-api-recovery-01.xml`. It matches the source VM's machine type, CPU, memory, and disk controller. It has a new libvirt name and UUID, the candidate disk, and a serial console. It has no network interfaces, host passthrough, or shared file systems. |
-| Guest validation | The backup includes a serial login, `curl`, and the `nxc-api-fixture.service` systemd unit. The fixture starts without network dependencies and reports the build and known data marker on `127.0.0.1:8080/healthz` inside the guest. |
+| Hypervisor | `axc-kvm-01`, using the local `qemu:///system` libvirt connection |
+| Host network containment | The network owner checks the effective lab switch-port and host network policies for `axc-kvm-01` and records the result in the change record. All guest-facing bridges and ports, including ports available for passthrough, have no path to the lab service network or to production. The host's separate management connection doesn't forward guest traffic. Maintain this boundary until a separate cutover is approved. |
+| Failed VM and candidate | `axc-api-01` and `axc-api-recovery-01`, respectively |
+| Backup | `/srv/axc-lab/backups/chg-1042/axc-api-01.qcow2` and its adjacent `.sha256` manifest |
+| Candidate storage | `/var/lib/libvirt/images/axc-api-recovery-01.qcow2`, reserved for this attempt |
+| Candidate domain definition | Reviewed `/srv/axc-lab/recovery/axc-api-recovery-01.xml`. It matches the source VM's machine type, CPU, memory, and disk controller. It has a new libvirt name and UUID, the candidate disk, and a serial console. It has no network interfaces, host passthrough, or shared file systems. |
+| Guest validation | The backup includes a serial login, `curl`, and the `axc-api-fixture.service` systemd unit. The fixture starts without network dependencies and reports the build and known data marker on `127.0.0.1:8080/healthz` inside the guest. |
 
 ## Decide whether to restore
 
@@ -63,30 +63,30 @@ flowchart TD
 
    ```bash
    virsh --connect qemu:///system hostname
-   virsh --connect qemu:///system domstate nxc-api-01
+   virsh --connect qemu:///system domstate axc-api-01
    virsh --connect qemu:///system list --all
    ```
 
-   Expect `nxc-kvm-01` and `shut off`. Confirm that the original domain matches the recorded UUID with `virsh --connect qemu:///system domuuid nxc-api-01`. If the candidate name already appears or the host, state, or UUID differs, stop. Confirm that the original remains fenced throughout recovery.
+   Expect `axc-kvm-01` and `shut off`. Confirm that the original domain matches the recorded UUID with `virsh --connect qemu:///system domuuid axc-api-01`. If the candidate name already appears or the host, state, or UUID differs, stop. Confirm that the original remains fenced throughout recovery.
 
-2. Verify the backup digest. The approved manifest must contain one digest for the exact relative filename `nxc-api-01.qcow2`.
+2. Verify the backup digest. The approved manifest must contain one digest for the exact relative filename `axc-api-01.qcow2`.
 
    ```bash
-   (cd /srv/nxc-lab/backups/chg-1042 && sha256sum --check --strict nxc-api-01.qcow2.sha256)
+   (cd /srv/axc-lab/backups/chg-1042 && sha256sum --check --strict axc-api-01.qcow2.sha256)
    ```
 
-   Expect `nxc-api-01.qcow2: OK` and exit status `0`. If the file is unreadable or the digest differs, stop and contact the backup owner.
+   Expect `axc-api-01.qcow2: OK` and exit status `0`. If the file is unreadable or the digest differs, stop and contact the backup owner.
 
 3. Inspect the backup image metadata.
 
    ```bash
-   qemu-img info --output=json /srv/nxc-lab/backups/chg-1042/nxc-api-01.qcow2
+   qemu-img info --output=json /srv/axc-lab/backups/chg-1042/axc-api-01.qcow2
    ```
 
    Confirm that the format is `qcow2` and the virtual size matches the backup record. Stop if the metadata shows a backing file, a `data-file` in the format-specific details, any snapshots, encryption, or an unclean image shutdown. Check image integrity only after confirming the metadata.
 
    ```bash
-   qemu-img check -f qcow2 /srv/nxc-lab/backups/chg-1042/nxc-api-01.qcow2
+   qemu-img check -f qcow2 /srv/axc-lab/backups/chg-1042/axc-api-01.qcow2
    ```
 
    Expect exit status `0`. If the check fails, stop. Keep the backup read-only and leave the failed VM's disk untouched.
@@ -94,21 +94,21 @@ flowchart TD
 4. Copy the backup to the reserved candidate path, then check the result before attaching it to a VM.
 
    ```bash
-   test ! -e /var/lib/libvirt/images/nxc-api-recovery-01.qcow2 &&
-     test ! -L /var/lib/libvirt/images/nxc-api-recovery-01.qcow2 &&
+   test ! -e /var/lib/libvirt/images/axc-api-recovery-01.qcow2 &&
+     test ! -L /var/lib/libvirt/images/axc-api-recovery-01.qcow2 &&
      qemu-img convert -f qcow2 -O qcow2 \
-       /srv/nxc-lab/backups/chg-1042/nxc-api-01.qcow2 \
-       /var/lib/libvirt/images/nxc-api-recovery-01.qcow2
+       /srv/axc-lab/backups/chg-1042/axc-api-01.qcow2 \
+       /var/lib/libvirt/images/axc-api-recovery-01.qcow2
    ```
 
    If the command fails, retain any partial file for the storage owner. Use a new approved path for a later attempt.
 
    ```bash
-   qemu-img info --output=json /var/lib/libvirt/images/nxc-api-recovery-01.qcow2
-   qemu-img check -f qcow2 /var/lib/libvirt/images/nxc-api-recovery-01.qcow2
+   qemu-img info --output=json /var/lib/libvirt/images/axc-api-recovery-01.qcow2
+   qemu-img check -f qcow2 /var/lib/libvirt/images/axc-api-recovery-01.qcow2
    qemu-img compare -f qcow2 -F qcow2 \
-     /srv/nxc-lab/backups/chg-1042/nxc-api-01.qcow2 \
-     /var/lib/libvirt/images/nxc-api-recovery-01.qcow2
+     /srv/axc-lab/backups/chg-1042/axc-api-01.qcow2 \
+     /var/lib/libvirt/images/axc-api-recovery-01.qcow2
    ```
 
    Require a standalone QCOW2 image of the same virtual size, a successful consistency check, and exit status `0` from the comparison. The comparison checks guest-visible content. It can treat extra zero-filled sectors as equal, so verify the virtual size separately.
@@ -116,10 +116,10 @@ flowchart TD
 5. Review the staged domain definition against the dependency table. Verify that the candidate name and UUID are unused. Register and inspect the persistent definition before starting the candidate.
 
    ```bash
-   virsh --connect qemu:///system define /srv/nxc-lab/recovery/nxc-api-recovery-01.xml --validate
-   virsh --connect qemu:///system dumpxml nxc-api-recovery-01 --inactive
-   virsh --connect qemu:///system domblklist nxc-api-recovery-01 --inactive --details
-   virsh --connect qemu:///system domiflist nxc-api-recovery-01 --inactive
+   virsh --connect qemu:///system define /srv/axc-lab/recovery/axc-api-recovery-01.xml --validate
+   virsh --connect qemu:///system dumpxml axc-api-recovery-01 --inactive
+   virsh --connect qemu:///system domblklist axc-api-recovery-01 --inactive --details
+   virsh --connect qemu:///system domiflist axc-api-recovery-01 --inactive
    ```
 
    The disk list must contain only the candidate disk and the interface table must have no rows. In the XML, check that the UUID belongs to the candidate and that there are no host devices or shared file systems. A successful schema check does not verify isolation or storage paths. Stop if you find a mismatch.
@@ -127,11 +127,11 @@ flowchart TD
 6. Reconfirm host containment from the current change record and check with the network owner if any host or network settings have changed. If you can't confirm containment, stop. Start the candidate, then check its active domain state, disk, interfaces, and device configuration before connecting to the console.
 
    ```bash
-   virsh --connect qemu:///system start nxc-api-recovery-01
-   virsh --connect qemu:///system domstate nxc-api-recovery-01
-   virsh --connect qemu:///system domblklist nxc-api-recovery-01 --details
-   virsh --connect qemu:///system domiflist nxc-api-recovery-01
-   virsh --connect qemu:///system dumpxml nxc-api-recovery-01
+   virsh --connect qemu:///system start axc-api-recovery-01
+   virsh --connect qemu:///system domstate axc-api-recovery-01
+   virsh --connect qemu:///system domblklist axc-api-recovery-01 --details
+   virsh --connect qemu:///system domiflist axc-api-recovery-01
+   virsh --connect qemu:///system dumpxml axc-api-recovery-01
    ```
 
    Expect `running`, only the candidate disk, no interface rows, and the same isolation controls in the active XML. If you find an unexpected interface or passthrough device, keep host containment in place, notify the network owner immediately, and use the [pre-cutover rollback path](#rollback-conditions). If any other result differs, use that same rollback path.
@@ -141,7 +141,7 @@ flowchart TD
 1. Connect to the candidate's serial console from the hypervisor.
 
    ```bash
-   virsh --connect qemu:///system console nxc-api-recovery-01
+   virsh --connect qemu:///system console axc-api-recovery-01
    ```
 
    Sign in at the guest login prompt. If the prompt doesn't appear within the approved boot limit, use the [pre-cutover rollback path](#rollback-conditions) and report the last boot message if available.
@@ -149,7 +149,7 @@ flowchart TD
 2. From **inside the guest**, check the service and the loopback health endpoint.
 
    ```bash
-   systemctl is-active nxc-api-fixture.service
+   systemctl is-active axc-api-fixture.service
    curl --noproxy '*' --fail --silent --show-error --max-time 5 \
      --write-out '\nHTTP %{response_code}\n' http://127.0.0.1:8080/healthz
    ```
@@ -170,8 +170,8 @@ flowchart TD
 - **Before cutover.** If the VM fails to boot, the active devices differ, the service or marker check fails, or the validation deadline passes, stop the recovery. Keep the host boundary in place and service traffic off the candidate. If you discover an unapproved interface or device and can't confirm containment, report a suspected isolation incident immediately. The network owner isolates guest traffic at the network boundary. If the candidate is running, request a graceful shutdown and confirm that it powers off.
 
   ```bash
-  virsh --connect qemu:///system shutdown nxc-api-recovery-01
-  virsh --connect qemu:///system domstate nxc-api-recovery-01
+  virsh --connect qemu:///system shutdown axc-api-recovery-01
+  virsh --connect qemu:///system domstate axc-api-recovery-01
   ```
 
   Wait for `shut off` within the approved shutdown limit. If the VM stays on, keep it fenced and escalate to the virtualization on-call engineer. Preserve the candidate disk, failed original, and backup.
