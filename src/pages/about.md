@@ -16,14 +16,7 @@ import styles from './about.module.css';
 
 ## What’s in this portfolio?
 
-The portfolio includes these chapters:
-
-- <Link to="/docs/infrastructure-operations/overview">Infrastructure Operations</Link>: VM recovery and network validation.
-- <Link to="/docs/user-guide/overview">User guide</Link>: Agent availability and chat interactions.
-- <Link to="/docs/admin-guide/overview">Administrator guide</Link>: Accounts, queue membership, and routing.
-- <Link to="/docs/integrations/overview">Integrations</Link>: CRM connections and verification.
-- <Link to="/docs/operations/overview">Operations</Link>: Deployment upgrades and troubleshooting.
-- <Link to="/docs/release-notes/axis-connect-2-4">Release notes</Link>: Release changes, required actions, and known issues.
+The samples cover Axis Connect and its infrastructure lab. Explore the <Link to="/docs/user-guide/overview">User guide</Link> and <Link to="/docs/admin-guide/overview">Administrator guide</Link> for everyday tasks and configuration, or <Link to="/docs/infrastructure-operations/overview">Infrastructure Operations</Link> for recovery and network validation. Browse the <Link to="/docs/intro">documentation library</Link> for the full collection.
 
 <div id="my-documentation-principles"></div>
 
