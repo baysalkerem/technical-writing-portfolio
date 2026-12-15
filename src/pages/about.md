@@ -14,10 +14,6 @@ import styles from './about.module.css';
   <img className={styles.portrait} src={portrait} alt="Portrait of Kerem Baysal" width="709" height="1536" />
 </div>
 
-## What’s in this portfolio?
-
-The samples use Axis Connect and its infrastructure lab. Start with the <Link to="/docs/infrastructure-operations/recover-failed-vm">VM recovery runbook</Link> for recovery decisions and rollback criteria, or the <Link to="/docs/infrastructure-operations/validate-network-connectivity">network validation procedure</Link> for routing, DNS, and HTTPS checks. For user documentation, try <Link to="/docs/user-guide/handle-interaction">Handle a chat interaction</Link>.
-
 <div id="my-documentation-principles"></div>
 
 <div id="how-i-write"></div>
