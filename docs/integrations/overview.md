@@ -2,11 +2,8 @@
 title: Integrations overview
 pagination_prev: null
 ---
-import PortfolioNotice from '@site/src/components/PortfolioNotice';
 
 # Integrate Axis Connect
-
-<PortfolioNotice />
 
 Use this guide to connect a customer relationship management (CRM) service to Axis Connect. Agents can then view the matching customer record while handling an interaction.
 

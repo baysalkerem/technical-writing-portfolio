@@ -6,13 +6,10 @@ portfolio:
   audience: Infrastructure and network operators
   environment: simulation
 ---
-import InfrastructureNotice from '@site/src/components/InfrastructureNotice';
 
 # Infrastructure Operations
 
-<InfrastructureNotice />
-
-Use these procedures to rehearse recovery and network validation in the fictional Axis Connect infrastructure lab. Each procedure defines its own topology, access requirements, and criteria for escalating a failure.
+Use these procedures to rehearse recovery and network validation in the Axis Connect infrastructure lab. Each procedure defines its own topology, access requirements, and criteria for escalating a failure.
 
 ## Choose a procedure
 

@@ -2,11 +2,8 @@
 title: Operations overview
 pagination_prev: null
 ---
-import PortfolioNotice from '@site/src/components/PortfolioNotice';
 
 # Operate Axis Connect
-
-<PortfolioNotice />
 
 Use this guide to verify interaction delivery during an upgrade and investigate issues with agent sign-in, routing, CRM data, or disconnected interactions.
 
@@ -20,6 +17,6 @@ Use this guide to verify interaction delivery during an upgrade and investigate 
 
 Use the approved runbook and recovery plan for your version. Agree with the change lead on the time limit for a test offer so you have the same pass criterion before and after the upgrade.
 
-For the fictional version 2.4 release, review the [release notes](../release-notes/axis-connect-2-4.md) for required CRM connection tests, resolved issues, and a known limitation before planning the change.
+For the version 2.4 release, review the [release notes](../release-notes/axis-connect-2-4.md) for required CRM connection tests, resolved issues, and a known limitation before planning the change.
 
 For VM recovery and network validation exercises, see [Infrastructure Operations](../infrastructure-operations/overview.md).

@@ -9,7 +9,7 @@ portfolio:
 
 # Verify AI-assisted infrastructure documentation
 
-This case study follows an AI-assisted update to two fictional infrastructure samples. The work covered [recovering a failed virtual machine](../infrastructure-operations/recover-failed-vm.md) and [validating network connectivity after a deployment change](../infrastructure-operations/validate-network-connectivity.md).
+This case study follows an AI-assisted update to two infrastructure samples. The work covered [recovering a failed virtual machine](../infrastructure-operations/recover-failed-vm.md) and [validating network connectivity after a deployment change](../infrastructure-operations/validate-network-connectivity.md).
 
 ## Repeat the workflow
 
@@ -47,6 +47,6 @@ The table records assumptions the AI assistants considered while drafting. Each 
 ## Review status
 
 - **Local execution.** In a loopback HTTPS test with curl 8.14.1 and a trusted test certificate, curl returned exit code `0` for both HTTP `204` and `503`. When the URL hostname didn't match the certificate, curl returned exit code `60`. These results apply to the local test service.
-- **Source-only verification.** The test environment denied the loopback route lookup with a netlink permission error. The VM command review used the libvirt manual. Both samples label outputs from their fictional environment as illustrative.
+- **Source-only verification.** The test environment denied the loopback route lookup with a netlink permission error. The VM command review used the libvirt manual. Both samples label example outputs as illustrative.
 - **Documentation checks.** The repository checks cover Markdown, front matter, internal links, and the site build. The pull request records their results.
 - **Human review.** Human technical review is pending. A reviewer should walk through the recovery and network validation procedures in an isolated lab before approving either for use in a real environment.

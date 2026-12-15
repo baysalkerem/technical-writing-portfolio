@@ -2,11 +2,8 @@
 title: User guide
 sidebar_position: 1
 ---
-import PortfolioNotice from '@site/src/components/PortfolioNotice';
 
 # Axis Connect overview
-
-<PortfolioNotice />
 
 Use Axis Connect Workspace to manage your availability and respond to customers.
 

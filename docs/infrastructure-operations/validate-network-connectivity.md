@@ -7,11 +7,8 @@ portfolio:
   environment: simulation
 ---
 
-import InfrastructureNotice from '@site/src/components/InfrastructureNotice';
 
 # Validate network connectivity after a deployment change
-
-<InfrastructureNotice />
 
 Use this procedure to verify that a Linux probe on the operator subnet can reach the lab health service after a routing, firewall, or service endpoint change. This procedure covers one IPv4 source and one HTTPS endpoint.
 
@@ -28,7 +25,7 @@ Run the checks before the change and record the results. If a required check fai
 
 The probe and resolver share the operator subnet. The lab router connects the operator and service subnets. The service returns traffic through the router on the service subnet. The change record permits DNS on UDP and TCP port 53 from the probe to the resolver, and HTTPS on TCP port 443 from the probe to the health service.
 
-These addresses and the hostname are documentation placeholders. Before running a check in a lab you operate, substitute only the approved addresses and hostname from its change record. All command outputs on this page are illustrative.
+All command outputs on this page are illustrative.
 
 | Component | Expected configuration |
 | --- | --- |
