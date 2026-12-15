@@ -26,7 +26,7 @@ I also review and improve existing documentation for clarity, consistency, and e
 
 I follow the team’s style guide, terminology, and templates.
 
-The **Style** menu lets you compare versions based on the [Google](https://developers.google.com/style) and [Microsoft](https://learn.microsoft.com/en-us/style-guide/welcome/) writing guides, while keeping the technical information consistent. I’m also familiar with The Chicago Manual of Style.
+I also wanted the site to show the writing choices behind the docs. Open the **Style** menu at the top right to compare the [Google](https://developers.google.com/style) and [Microsoft](https://learn.microsoft.com/en-us/style-guide/welcome/) versions of the same procedure. The wording changes, but the steps and expected results stay the same. I’m also familiar with The Chicago Manual of Style.
 
 ## Tools and domains
 
