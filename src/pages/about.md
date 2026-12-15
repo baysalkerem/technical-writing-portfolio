@@ -24,9 +24,9 @@ I also review and improve existing documentation for clarity, consistency, and e
 
 ## Style guides and editorial standards
 
-I follow the team’s style guide, terminology, and templates. If we keep running into the same editorial question, I write down what we decide so the next writer or reviewer can use it.
+I follow the team’s style guide, terminology, and templates.
 
-This portfolio includes versions based on the [Microsoft Writing Style Guide](https://learn.microsoft.com/en-us/style-guide/welcome/) and the [Google developer documentation style guide](https://developers.google.com/style). Use the style switch to explore both. I’m also familiar with The Chicago Manual of Style.
+I also wanted the site to show the writing choices behind the docs. Open the **Style** menu at the top right to compare the [Google](https://developers.google.com/style) and [Microsoft](https://learn.microsoft.com/en-us/style-guide/welcome/) versions of the same procedure. The wording changes, but the steps and expected results stay the same. I’m also familiar with The Chicago Manual of Style.
 
 ## Tools and domains
 
