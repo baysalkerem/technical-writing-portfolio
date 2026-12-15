@@ -7,7 +7,7 @@ sidebar_position: 1
 import PortfolioNotice from '@site/src/components/PortfolioNotice';
 import SampleCards from '@site/src/components/SampleCards';
 
-# Nexus Connect documentation
+# Axis Connect documentation
 
 <PortfolioNotice />
 

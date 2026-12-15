@@ -10,7 +10,7 @@ Connect a customer relationship management (CRM) service so agents can view the 
 
 ## Prerequisites
 
-- Sign in to Nexus Connect with the **Integration administrator** role.
+- Sign in to Axis Connect with the **Integration administrator** role.
 - Obtain an approved integration account.
 - Get the approved field list from the CRM administrator. Use that list to verify permissions and the fields agents see.
 - Prepare a test agent, a test CRM record, and a test interaction with a known customer ID. Set **External customer ID** on the test record to `CUST-1042` for this example. Note the record name.
@@ -19,7 +19,7 @@ Connect a customer relationship management (CRM) service so agents can view the 
 
 ## Configure the connection
 
-1. <StyleText google="In Nexus Connect, go to">Go to</StyleText> **Integrations** > **CRM**.
+1. <StyleText google="In Axis Connect, go to">Go to</StyleText> **Integrations** > **CRM**.
 2. Select **Add connection**.
 3. Enter a descriptive connection name.
 4. Select your CRM provider.
@@ -33,23 +33,23 @@ If the test fails, [troubleshoot the integration](#if-the-test-fails) and rerun 
 
 ## Verify the integration
 
-Verify that the **Customer** panel in Nexus Connect Workspace shows only approved fields from the matching record.
+Verify that the **Customer** panel in Axis Connect Workspace shows only approved fields from the matching record.
 
 ```mermaid
 sequenceDiagram
     accTitle: CRM record lookup for a test interaction
-    accDescr: When an agent opens an interaction, Nexus Connect searches the CRM for an external customer ID that matches the interaction’s customer ID. The Customer panel displays approved fields on a match. If the record is missing, check the mapping and test data.
+    accDescr: When an agent opens an interaction, Axis Connect searches the CRM for an external customer ID that matches the interaction’s customer ID. The Customer panel displays approved fields on a match. If the record is missing, check the mapping and test data.
     participant Workspace
-    participant Nexus as Nexus Connect
+    participant Axis as Axis Connect
     participant CRM
-    Workspace->>Nexus: Interaction opened for CUST-1042
-    Nexus->>CRM: Match External customer ID
+    Workspace->>Axis: Interaction opened for CUST-1042
+    Axis->>CRM: Match External customer ID
     alt Match found
-        CRM-->>Nexus: Return matching record
-        Nexus-->>Workspace: Show approved fields
+        CRM-->>Axis: Return matching record
+        Axis-->>Workspace: Show approved fields
     else No match
-        CRM-->>Nexus: No record found
-        Nexus-->>Workspace: No record to display
+        CRM-->>Axis: No record found
+        Axis-->>Workspace: No record to display
     end
 ```
 
@@ -59,17 +59,17 @@ sequenceDiagram
 4. Ask the CRM administrator to confirm that the integration account has read access only to approved fields.
 5. Open the second test interaction. Confirm that the **Customer** panel displays **No matching record** and clears the previous customer's data.
 
-A successful connection test confirms that Nexus Connect can reach and authenticate with the CRM. The agent test confirms that the saved integration finds and displays the intended record.
+A successful connection test confirms that Axis Connect can reach and authenticate with the CRM. The agent test confirms that the saved integration finds and displays the intended record.
 
 ## Troubleshoot the integration {/* #if-the-test-fails */}
 
 | Symptom | What to check | When to retry |
 | --- | --- | --- |
 | **Authorization rejected** | Ask the CRM administrator to verify the account’s approved access and check the authorization result. Reauthorize the connection after the account's access is approved. | Rerun **Test connection** after updating the authorization. |
-| **Connection timed out** | Verify the provider endpoint and ask the network administrator to confirm that Nexus Connect can reach it. | Rerun **Test connection** after confirming connectivity. |
+| **Connection timed out** | Verify the provider endpoint and ask the network administrator to confirm that Axis Connect can reach it. | Rerun **Test connection** after confirming connectivity. |
 | Connection test passes, but the customer record is missing or incorrect | Compare the interaction’s **Customer ID** with the test record’s **External customer ID**. Check the mapping and values. | Save the corrected mapping and open a new test interaction. |
 | The panel or account access differs from the approved field list | Compare the **Customer** panel configuration with the approved list. Ask the CRM administrator to check the account's read permissions against the same list. | Repeat both field checks after correcting the access or panel configuration. |
-| The connection list shows **Connected**, but lookups fail after authorization is revoked | Run **Test connection** to refresh the status. Check the result rather than relying on the connection list. See [known issue NXC-2401](../release-notes/nexus-connect-2-4.md#crm-connection-status-can-remain-connected-after-access-is-revoked). | After approved access is restored, reauthorize the connection and repeat the connection and agent checks. |
+| The connection list shows **Connected**, but lookups fail after authorization is revoked | Run **Test connection** to refresh the status. Check the result rather than relying on the connection list. See [known issue AXC-2401](../release-notes/axis-connect-2-4.md#crm-connection-status-can-remain-connected-after-access-is-revoked). | After approved access is restored, reauthorize the connection and repeat the connection and agent checks. |
 
 :::warning
 Include the test interaction ID if available. Follow the [diagnostic redaction guidance](../operations/troubleshooting.md#collect-diagnostic-details) before sharing screenshots, logs, or support tickets.

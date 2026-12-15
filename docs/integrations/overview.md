@@ -4,11 +4,11 @@ pagination_prev: null
 ---
 import PortfolioNotice from '@site/src/components/PortfolioNotice';
 
-# Integrate Nexus Connect
+# Integrate Axis Connect
 
 <PortfolioNotice />
 
-Use this guide to connect a customer relationship management (CRM) service to Nexus Connect. Agents can then view the matching customer record while handling an interaction.
+Use this guide to connect a customer relationship management (CRM) service to Axis Connect. Agents can then view the matching customer record while handling an interaction.
 
 ## Integration tasks
 

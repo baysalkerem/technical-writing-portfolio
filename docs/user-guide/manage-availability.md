@@ -9,7 +9,7 @@ Set your availability to control when you can receive new customer interactions.
 
 ## Prerequisites
 
-- Sign in to Nexus Connect Workspace with an agent account.
+- Sign in to Axis Connect Workspace with an agent account.
 - Confirm you’re assigned to the queue you’ll work in.
 
 ## Set your status to Available

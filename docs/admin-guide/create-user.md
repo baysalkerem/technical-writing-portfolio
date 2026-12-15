@@ -29,7 +29,7 @@ Create an account and assign the agent to a queue. The agent activates the accou
 2. Open the account.
 3. Confirm the **Agent** role and queue assignment.
 4. Ask the agent to activate the account from the invitation.
-5. Ask the agent to confirm they can sign in to Nexus Connect Workspace.
+5. Ask the agent to confirm they can sign in to Axis Connect Workspace.
 6. Refresh the user list and confirm that the account status is **Active**.
 
 The agent can now [set their availability](../user-guide/manage-availability.md).

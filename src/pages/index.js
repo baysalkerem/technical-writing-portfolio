@@ -15,7 +15,7 @@ export default function Home() {
             <h1>Technical writing for enterprise software</h1>
             <p>
               Explore infrastructure runbooks, network validation, and user and
-              administrator guides for Nexus Connect, a fictional platform.
+              administrator guides for Axis Connect, a fictional platform.
             </p>
             <Link className={styles.primaryLink} to="/docs/intro">
               Open the documentation library

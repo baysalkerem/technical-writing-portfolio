@@ -7,7 +7,7 @@ import {StyleText} from '@site/src/components/WritingStyle';
 
 # Handle a chat interaction
 
-Accept an incoming chat, reply to the customer, and record the outcome. This procedure uses Nexus Connect Workspace in a desktop browser with a mouse.
+Accept an incoming chat, reply to the customer, and record the outcome. This procedure uses Axis Connect Workspace in a desktop browser with a mouse.
 
 ## Prerequisites
 

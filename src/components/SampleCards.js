@@ -42,7 +42,7 @@ const releaseNotesSample = {
   title: 'Release notes',
   audience: 'Administrators and platform operators',
   task: 'Review release changes, required actions, and known issues',
-  to: '/docs/release-notes/nexus-connect-2-4',
+  to: '/docs/release-notes/axis-connect-2-4',
 };
 
 const librarySamples = [

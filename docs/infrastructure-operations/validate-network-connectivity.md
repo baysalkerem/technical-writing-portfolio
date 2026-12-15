@@ -35,7 +35,7 @@ These addresses and the hostname are documentation placeholders. Before running 
 | Operator probe | `probe-01`, interface `ens192`, `192.0.2.10/24` |
 | DNS resolver | `192.0.2.53`, on the probe's subnet. The resolver serves the lab DNS zone. |
 | Lab router | Operator subnet `192.0.2.1`, service subnet `198.51.100.1` |
-| Health service | `health.nexus.example` resolves to a single IPv4 address, `198.51.100.20`. An HTTPS GET request to `/healthz` returns HTTP `204` with a trusted certificate for that hostname. |
+| Health service | `health.axis.example` resolves to a single IPv4 address, `198.51.100.20`. An HTTPS GET request to `/healthz` returns HTTP `204` with a trusted certificate for that hostname. |
 
 ```mermaid
 flowchart TD
@@ -81,9 +81,9 @@ flowchart TD
 1. Query the approved resolver for the fully qualified IPv4 record over UDP, then TCP. The UDP query uses `+ignore` to keep a truncated response from retrying over TCP.
 
    ```bash
-   dig @192.0.2.53 health.nexus.example. A +notcp +ignore \
+   dig @192.0.2.53 health.axis.example. A +notcp +ignore \
      +timeout=2 +tries=1 +noall +comments +answer
-   dig @192.0.2.53 health.nexus.example. A +tcp \
+   dig @192.0.2.53 health.axis.example. A +tcp \
      +timeout=2 +tries=1 +noall +comments +answer
    ```
 
@@ -94,13 +94,13 @@ flowchart TD
    ```text
    ;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 41280
    ;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
-   health.nexus.example.  60  IN  A  198.51.100.20
+   health.axis.example.  60  IN  A  198.51.100.20
    ```
 
 2. Check how the probe resolves the name through its normal host lookup configuration.
 
    ```bash
-   getent ahostsv4 health.nexus.example
+   getent ahostsv4 health.axis.example
    ```
 
    Expect the same IPv4 address. Multiple rows for the same address can describe different socket types.
@@ -108,7 +108,7 @@ flowchart TD
    Example output excerpt:
 
    ```text
-   198.51.100.20   STREAM health.nexus.example
+   198.51.100.20   STREAM health.axis.example
    ```
 
 If any DNS or host lookup check fails, [investigate the name resolution failure](#troubleshoot-a-failed-check) before sending the hostname-based HTTPS request.
@@ -121,7 +121,7 @@ On the probe, request the health URL using its hostname. The request checks conn
 curl --disable --ipv4 --silent --show-error \
   --connect-timeout 3 --max-time 8 --output /dev/null \
   --write-out 'peer=%{remote_ip}:%{remote_port}\nstatus=%{response_code}\ntls_verify=%{ssl_verify_result}\nexit=%{exitcode}\n' \
-  https://health.nexus.example/healthz
+  https://health.axis.example/healthz
 ```
 
 The check passes when the peer is the approved address and port, certificate verification succeeds, the status is `204`, and curl exits with `0`. A successful transfer can carry an unhealthy HTTP status. Keep certificate verification enabled when troubleshooting.
@@ -148,7 +148,7 @@ exit=0
 | TLS fails or the certificate names the wrong host | Confirm that you used the approved hostname and capture the verification error. Ask the owner to check the server's certificate chain, hostname, and the probe's trust configuration. | Service owner and probe owner |
 | The expected peer returns an HTTP status other than `204` | Record the status and the request time. Ask the service owner to inspect its health handler and dependencies. | Service owner |
 
-If the DNS check fails and the change record independently confirms the service address, you can isolate it from name resolution. Rerun the HTTPS command with `--resolve health.nexus.example:443:198.51.100.20` before the URL. Curl connects to the supplied address and still verifies TLS for the hostname in the URL. Record the result as a diagnostic. The normal hostname-based check must pass before you close the change.
+If the DNS check fails and the change record independently confirms the service address, you can isolate it from name resolution. Rerun the HTTPS command with `--resolve health.axis.example:443:198.51.100.20` before the URL. Curl connects to the supplied address and still verifies TLS for the hostname in the URL. Record the result as a diagnostic. The normal hostname-based check must pass before you close the change.
 
 ## Close or escalate the change
 
