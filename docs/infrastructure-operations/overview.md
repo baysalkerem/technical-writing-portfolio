@@ -15,5 +15,3 @@ Use these procedures to rehearse recovery and network validation in the Axis Con
 
 - [Recover a failed virtual machine after an unsuccessful upgrade](./recover-failed-vm.md). Boot an isolated recovery candidate from an approved copy, verify guest and service health, and hand off the decision to restore service.
 - [Validate network connectivity after a deployment change](./validate-network-connectivity.md). Trace a known service path through routing, DNS, and HTTPS, then record the evidence the responsible team needs.
-
-For the authoring and verification process, read the [AI-assisted documentation case study](../case-studies/ai-assisted-documentation.md).

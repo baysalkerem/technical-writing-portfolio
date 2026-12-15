@@ -5,6 +5,8 @@ import Link from '@docusaurus/Link';
 import portrait from '@site/static/img/kerem-baysal.jpg';
 import styles from './about.module.css';
 
+<div className={styles.content}>
+
 # About me
 
 <div className={styles.intro}>
@@ -22,9 +24,7 @@ The samples use Axis Connect and its infrastructure lab. Start with the <Link to
 
 ## What I can help with
 
-I help software and telecommunications teams turn complex technical information into clear, practical documentation. I write user guides, administrator procedures, and operational runbooks, and improve existing content for clarity, consistency, and ease of use.
-
-The <Link to="/docs/case-studies/ai-assisted-documentation">AI-assisted documentation case study</Link> records the source checks and local tests used to review the infrastructure drafts, along with the validation still pending.
+I also review and improve existing documentation for clarity, consistency, and ease of use.
 
 ## Style guides and editorial standards
 
@@ -47,3 +47,5 @@ I studied Russian Translation and Interpreting for my BA and Applied Linguistics
 ## Contact
 
 If you’d like to work together, [message me on LinkedIn](https://www.linkedin.com/in/mehmet-kerem-baysal/) or [view my Upwork profile](https://www.upwork.com/freelancers/~01b6e792ed6fd22327?mp_source=share).
+
+</div>
