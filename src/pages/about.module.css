@@ -1,8 +1,21 @@
+.content {
+  --ifm-paragraph-margin-bottom: 0.75rem;
+}
+
+.content > h1 {
+  margin-bottom: 1rem;
+}
+
+.content > h2 {
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
 .intro {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: clamp(1rem, 4vw, 2.5rem);
+  align-items: start;
+  gap: clamp(0.75rem, 2vw, 1.5rem);
   margin-bottom: var(--ifm-paragraph-margin-bottom);
 }
 
@@ -11,7 +24,7 @@
 }
 
 .portrait {
-  width: clamp(8rem, 16vw, 11rem);
+  width: clamp(7rem, 12vw, 9rem);
   height: auto;
   aspect-ratio: 1;
   object-fit: cover;
