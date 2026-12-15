@@ -8,7 +8,7 @@ import styles from './about.module.css';
 # About me
 
 <div className={styles.intro}>
-  <p>Hi, I’m Kerem. I write documentation for people who use, configure, and maintain enterprise software. My work spans telecommunications, cloud and hybrid deployments, integrations, and software lifecycle operations. In this portfolio, I also explore infrastructure tasks such as VM recovery and network validation.</p>
+  <p>Hi, I’m Kerem. I write user guides, administrator procedures, and troubleshooting documentation for software and telecommunications products. My work spans telecommunications, cloud and hybrid deployments, integrations, and software lifecycle operations. In this portfolio, I also explore infrastructure tasks such as VM recovery and network validation.</p>
   <img className={styles.portrait} src={portrait} alt="Portrait of Kerem Baysal" width="709" height="1536" />
 </div>
 
