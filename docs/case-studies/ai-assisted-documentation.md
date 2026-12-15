@@ -1,5 +1,6 @@
 ---
 title: Verify AI-assisted infrastructure documentation
+unlisted: true
 description: A case study and repeatable workflow for drafting, verifying, and reviewing infrastructure documentation with AI assistance.
 portfolio:
   kind: case-study

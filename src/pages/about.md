@@ -24,9 +24,7 @@ The samples use Axis Connect and its infrastructure lab. Start with the <Link to
 
 ## What I can help with
 
-I help software and telecommunications teams turn complex technical information into clear, practical documentation. I write user guides, administrator procedures, and operational runbooks, and improve existing content for clarity, consistency, and ease of use.
-
-The <Link to="/docs/case-studies/ai-assisted-documentation">AI-assisted documentation case study</Link> records the source checks and local tests used to review the infrastructure drafts, along with the validation still pending.
+I also review and improve existing documentation for clarity, consistency, and ease of use.
 
 ## Style guides and editorial standards
 

@@ -46,6 +46,5 @@ module.exports = {
       ],
     },
     {type: 'doc', id: 'release-notes/axis-connect-2-4', label: 'Release notes'},
-    {type: 'doc', id: 'case-studies/ai-assisted-documentation', label: 'AI documentation case study'},
   ]
 };
