@@ -124,7 +124,7 @@ const config = {
       ],
     },
     footer: {
-      copyright: `© ${new Date().getFullYear()} Kerem Baysal. Fictional documentation samples.`,
+      copyright: `© ${new Date().getFullYear()} Kerem Baysal. Axis Connect is fictional. This site contains documentation samples created for my portfolio.`,
     },
     colorMode: {defaultMode: 'light', respectPrefersColorScheme: false},
   }

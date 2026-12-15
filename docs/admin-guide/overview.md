@@ -3,11 +3,8 @@ title: Administrator guide
 sidebar_position: 1
 pagination_prev: null
 ---
-import PortfolioNotice from '@site/src/components/PortfolioNotice';
 
 # Administer Axis Connect
-
-<PortfolioNotice />
 
 Use the administration console to manage users, queue membership, and interaction routing.
 

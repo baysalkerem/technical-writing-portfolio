@@ -6,11 +6,8 @@ portfolio:
   audience: Infrastructure operators
   environment: simulation
 ---
-import InfrastructureNotice from '@site/src/components/InfrastructureNotice';
 
 # Recover a failed virtual machine after an unsuccessful upgrade
-
-<InfrastructureNotice />
 
 Use this runbook when an upgrade leaves a Linux virtual machine (VM) unable to boot or start its API service. Restore a separate recovery candidate from the last approved pre-upgrade backup. Keep the failed VM and its disk available for investigation.
 

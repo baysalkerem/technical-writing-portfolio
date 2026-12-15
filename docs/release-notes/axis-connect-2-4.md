@@ -1,6 +1,6 @@
 ---
 title: Axis Connect 2.4 release notes
-description: Review new features, required actions, resolved issues, and a known limitation in a fictional Axis Connect release.
+description: Review new features, required actions, resolved issues, and a known limitation in an Axis Connect release.
 sidebar_label: Release notes
 pagination_next: null
 portfolio:
@@ -8,22 +8,15 @@ portfolio:
   audience: System administrators and platform operators
   environment: simulation
 ---
-import {StyleGuideLink} from '@site/src/components/WritingStyle';
 
 # Axis Connect 2.4 release notes
-
-:::info Portfolio demonstration
-Axis Connect is fictional. The versions, release date, changes, and issue ID on this page are invented for this writing sample. They describe a release scenario, not tested product behavior.
-
-This version follows the <StyleGuideLink />.
-:::
 
 Review these notes before upgrading to version 2.4.0. Check the required actions and known issue before scheduling the change.
 
 | Release information | Details |
 | --- | --- |
 | Version | 2.4.0 |
-| Release date | December 8, 2026 (fictional) |
+| Release date | December 8, 2026 |
 | Applies to | Axis Connect Workspace, the administration console, and the CRM integration service in self-managed and hybrid deployments |
 | Audience | Administrators planning the upgrade and operators validating the deployment |
 
@@ -71,7 +64,7 @@ Previously, the queue editor could display a save confirmation without retaining
 
 ### CRM connection status can remain Connected after access is revoked
 
-**Issue ID:** AXC-2401 (fictional)
+**Issue ID:** AXC-2401
 
 **Affected configuration:** New and existing CRM connections in version 2.4.0 after the CRM administrator revokes the integration account's authorization.
 
